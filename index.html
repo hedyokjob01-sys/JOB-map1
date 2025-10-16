@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>廠區人力管理地圖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei", sans-serif;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+    #sidebar {
+      width: 300px;
+      background-color: #f9f9f9;
+      border-right: 1px solid #ddd;
+      padding: 15px;
+      box-sizing: border-box;
+      transition: width 0.3s ease;
+    }
+    #sidebar.hidden {
+      width: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+    #map {
+      flex-grow: 1;
+      position: relative;
+    }
+    #toggleBtn {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 10;
+      background: #333;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    h2 {
+      margin-top: 0;
+    }
+    .form-group {
+      margin-bottom: 10px;
+    }
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 3px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 6px;
+      box-sizing: border-box;
+    }
+    button {
+      background-color: #0078d7;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #005fa3;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      margin-bottom: 5px;
+      background: #eef;
+      padding: 6px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="sidebar">
+    <h2>📍 廠區管理</h2>
+    <div class="form-group">
+      <label>廠區名稱</label>
+      <input id="name" type="text" />
+    </div>
+    <div class="form-group">
+      <label>人力需求</label>
+      <input id="staff" type="text" />
+    </div>
+    <div class="form-group">
+      <label>班別</label>
+      <input id="shift" type="text" />
+    </div>
+    <div class="form-group">
+      <label>休假方式</label>
+      <input id="leave" type="text" />
+    </div>
+    <div class="form-group">
+      <label>重要事項</label>
+      <textarea id="notes"></textarea>
+    </div>
+    <button onclick="addFactory()">新增廠區紀錄</button>
+    <h3>📋 已建立廠區</h3>
+    <ul id="factoryList"></ul>
+  </div>
+
+  <div id="map">
+    <button id="toggleBtn" onclick="toggleSidebar()">⇔</button>
+    <!-- 嵌入你的 My Maps 地圖 -->
+    <iframe 
+      src="https://www.google.com/maps/d/u/0/embed?mid=1VOG_xRtA2uPKoUFIFjQRjxb-LydTKUc&ehbc=2E312F"
+      width="100%"
+      height="100%"
+      style="border:0;"
+      allowfullscreen
+      loading="lazy">
+    </iframe>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById("sidebar");
+    const factoryList = document.getElementById("factoryList");
+
+    function toggleSidebar() {
+      sidebar.classList.toggle("hidden");
+    }
+
+    function addFactory() {
+      const name = document.getElementById("name").value.trim();
+      const staff = document.getElementById("staff").value.trim();
+      const shift = document.getElementById("shift").value.trim();
+      const leave = document.getElementById("leave").value.trim();
+      const notes = document.getElementById("notes").value.trim();
+
+      if (!name) {
+        alert("請輸入廠區名稱！");
+        return;
+      }
+
+      const li = document.createElement("li");
+      li.textContent = `${name}（人力:${staff || "未填"} / 班別:${shift || "未填"} / 休假:${leave || "未填"}）`;
+      li.title = notes;
+      factoryList.appendChild(li);
+
+      document.getElementById("name").value = "";
+      document.getElementById("staff").value = "";
+      document.getElementById("shift").value = "";
+      document.getElementById("leave").value = "";
+      document.getElementById("notes").value = "";
+    }
+  </script>
+</body>
+</html>
